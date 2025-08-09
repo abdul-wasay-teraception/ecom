@@ -51,7 +51,22 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/seller-products', sellerProductRoutes); // Seller product routes
 app.use('/api/faqs', faqRoutes); // FAQ routes
 app.use('/api/deposits', depositRoutes); // Deposit routes
+app.get('/', (req, res) => {
+  console.log('📍 Health check requested from:', req.headers.origin || 'none');
+  res.status(200).json({ 
+    status: 'Server running',
+    
+    port: PORT
+  });
+});
 
+app.get('/health', (req, res) => {
+  console.log('📍 Health endpoint requested');
+  res.status(200).json({ 
+    status: 'healthy', 
+   
+  });
+});
 // Create HTTP server
 const server = createServer(app);
 
